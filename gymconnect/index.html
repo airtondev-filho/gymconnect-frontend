@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymConnect - Plataforma de Treino Personalizado</title>
+    <link rel="stylesheet" href="./src/index.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- Landing Page -->
+    <div id="landing-page" class="page">
+      <!-- Header -->
+      <header id="header" class="header">
+        <nav class="navbar">
+          <img
+            class="logo"
+            src="./imagens/LOGO ACADEMIA BRANCO.png"
+            alt="Logo GymConnect"
+          />
+
+          <div class="nav-links">
+            <a href="#inicio">Início</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#contato">Contato</a>
+          </div>
+
+          <div class="nav-buttons">
+            <button class="btn-login" onclick="showPage('login-page')">
+              Login
+            </button>
+            <button class="btn-register" onclick="showPage('register-page')">
+              Cadastrar
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Hero Section -->
+      <section id="inicio" class="hero">
+        <div class="hero-content">
+          <h1>
+            Transforme sua academia com a
+            <span class="highlight">GymConnect</span>
+          </h1>
+          <p>
+            A plataforma completa para gerenciar treinos personalizados,
+            acompanhar o progresso dos alunos e revolucionar a experiência
+            fitness.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn-primary" onclick="showPage('register-page')">
+              Começar Agora
+            </button>
+            <button class="btn-secondary">Saiba Mais</button>
+          </div>
+        </div>
+        <div class="carousel-container">
+          <div class="carousel">
+            <div class="carousel-item">
+              <img
+                class="img-hero"
+                src="./imagens/gym_image_5_reception.png"
+                alt="Recepção Academia"
+              />
+            </div>
+            <div class="carousel-item">
+              <img
+                class="img-hero"
+                src="./imagens/gym-imagem-perna.png"
+                alt="Homem treinando na máquina"
+              />
+            </div>
+            <div class="carousel-item">
+              <img
+                class="img-hero"
+                src="./imagens/gym-imagem-agachamento.png"
+                alt="Homem treinando com barra"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sobre Section -->
+      <section id="sobre" class="about">
+        <h2>Sobre a <span class="highlight">GymConnect</span></h2>
+        <div class="about-content">
+          <div class="about-text">
+            <p>
+              A GymConnect é a solução completa para academias e personal
+              trainers que desejam oferecer uma experiência de treinamento
+              personalizado e profissional.
+            </p>
+            <p>
+              Com nossa plataforma, você pode criar treinos customizados,
+              acompanhar o progresso de seus alunos em tempo real e oferecer um
+              atendimento de qualidade superior.
+            </p>
+            <p>
+              Somos a escolha de centenas de academias que confiam em nós para
+              transformar a forma como gerenciam seus negócios.
+            </p>
+          </div>
+          <div class="about-image">
+            <img
+              src="./imagens/gymconnect_nossa_historia_4_escritorio.png"
+              alt="Personal Trainer"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Serviços Section -->
+      <section id="servicos" class="services">
+        <h2>Nossos <span class="highlight">Serviços</span></h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">🏋️</div>
+            <h3>Treinos Personalizados</h3>
+            <p>
+              Crie treinos customizados para cada aluno com exercícios
+              específicos.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">📊</div>
+            <h3>Acompanhamento de Progresso</h3>
+            <p>
+              Acompanhe o progresso dos alunos em tempo real com relatórios
+              detalhados.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">👥</div>
+            <h3>Gerenciamento de Alunos</h3>
+            <p>Organize e gerencie todos os seus alunos em um único lugar.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contato Section -->
+      <section id="contato" class="contact">
+        <h2>Entre em <span class="highlight">Contato</span></h2>
+        <form class="contact-form" onsubmit="handleContactSubmit(event)">
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" placeholder="Seu nome" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="seu@email.com" required />
+          </div>
+          <div class="form-group">
+            <label>Mensagem</label>
+            <textarea
+              placeholder="Sua mensagem aqui..."
+              rows="5"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Enviar Mensagem</button>
+        </form>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>GymConnect</h3>
+            <p>A plataforma completa para gerenciar treinos personalizados.</p>
+          </div>
+          <div class="footer-section">
+            <h4>Produto</h4>
+            <ul>
+              <li><a href="#">Recursos</a></li>
+              <li><a href="#">Preços</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Empresa</h4>
+            <ul>
+              <li><a href="#">Sobre</a></li>
+              <li><a href="#">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contato</h4>
+            <ul>
+              <li>Email: contato@gymconnect.com</li>
+              <li>Telefone: (11) 9999-9999</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 GymConnect. Todos os direitos reservados.</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page hidden">
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <div class="logo-icon">💪</div>
+            <span>GYM<span class="highlight">CONNECT</span></span>
+          </div>
+          <h1>Bem-vindo</h1>
+          <p>Faça login para acessar sua conta</p>
+
+          <form class="auth-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label>Email</label>
+              <input
+                type="email"
+                id="login-email"
+                placeholder="seu@email.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Senha</label>
+              <input
+                type="password"
+                id="login-password"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary full-width">Entrar</button>
+          </form>
+
+          <div class="demo-info">
+            <p>
+              <strong>Demo:</strong> Use qualquer email com "admin" para acessar
+              como admin, ou outro email para acessar como aluno.
+            </p>
+          </div>
+
+          <div class="auth-footer">
+            <p>
+              Não tem conta?
+              <a href="#" onclick="showPage('register-page'); return false;"
+                >Cadastre-se</a
+              >
+            </p>
+            <p>
+              <a href="#" onclick="showPage('landing-page'); return false;"
+                >← Voltar para início</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="page hidden">
+      <div class="auth-container">
+        <div class="auth-card">
+          <div class="auth-logo">
+            <div class="logo-icon">💪</div>
+            <span>GYM<span class="highlight">CONNECT</span></span>
+          </div>
+          <h1>Cadastro</h1>
+          <p>Crie sua conta para começar</p>
+
+          <form class="auth-form" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label>Nome Completo</label>
+              <input
+                type="text"
+                id="register-name"
+                placeholder="João Silva"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input
+                type="email"
+                id="register-email"
+                placeholder="seu@email.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Tipo de Conta</label>
+              <select id="register-role" required>
+                <option value="student">Aluno</option>
+                <option value="admin">Personal Trainer / Admin</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Senha</label>
+              <input
+                type="password"
+                id="register-password"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Confirmar Senha</label>
+              <input
+                type="password"
+                id="register-confirm-password"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary full-width">
+              Cadastrar
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            <p>
+              Já tem conta?
+              <a href="#" onclick="showPage('login-page'); return false;"
+                >Faça login</a
+              >
+            </p>
+            <p>
+              <a href="#" onclick="showPage('landing-page'); return false;"
+                >← Voltar para início</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="page hidden">
+      <div class="dashboard-container">
+        <header
+          class="header"
+          style="position: relative; background-color: #000000"
+        >
+          <nav class="navbar">
+            <img
+              class="logo"
+              src="./imagens/LOGO ACADEMIA BRANCO.png"
+              alt="Logo GymConnect"
+            />
+            <div class="nav-buttons" style="margin-left: auto">
+              <button class="btn-register" onclick="handleLogout()">
+                Sair
+              </button>
+            </div>
+          </nav>
+        </header>
+        <main class="dashboard-content">
+          <h1>Painel do Administrador</h1>
+          <p>Bem-vindo, <span id="admin-name">Admin</span>.</p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3>Alunos Ativos</h3>
+              <p id="stat-students">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Treinos Criados</h3>
+              <p id="stat-workouts">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Progresso Médio</h3>
+              <p id="stat-progress">0%</p>
+            </div>
+          </div>
+
+          <div class="section-title">
+            <h2>Gerenciar Alunos</h2>
+            <button class="btn-primary" onclick="showAddStudentModal()">
+              Adicionar Aluno
+            </button>
+          </div>
+
+          <table id="students-table">
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dados dos alunos serão inseridos aqui -->
+            </tbody>
+          </table>
+
+          <div class="section-title">
+            <h2>Gerenciar Treinos</h2>
+            <button class="btn-primary" onclick="showAddWorkoutModal()">
+              Criar Treino
+            </button>
+          </div>
+
+          <table id="workouts-table">
+            <thead>
+              <tr>
+                <th>Nome do Treino</th>
+                <th>Alunos Atribuídos</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Dados dos treinos serão inseridos aqui -->
+            </tbody>
+          </table>
+        </main>
+      </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="student-dashboard" class="page hidden">
+      <div class="dashboard-container">
+        <header class="dashboard-header">
+          <div class="navbar">
+            <div class="logo">
+              <div class="logo-icon">💪</div>
+              <span>GYM<span class="highlight">CONNECT</span></span>
+            </div>
+            <div class="nav-buttons">
+              <button class="btn-logout" onclick="handleLogout()">Sair</button>
+            </div>
+          </div>
+        </header>
+        <main class="dashboard-content">
+          <h1>Meu Painel</h1>
+          <p>Bem-vindo, <span id="student-name">Aluno</span>.</p>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3>Treino Atual</h3>
+              <p id="current-workout-name">Nenhum</p>
+            </div>
+            <div class="stat-card">
+              <h3>Próximo Treino</h3>
+              <p id="next-workout-date">--</p>
+            </div>
+            <div class="stat-card">
+              <h3>Progresso Total</h3>
+              <p id="student-progress">0%</p>
+            </div>
+          </div>
+
+          <div class="section-title">
+            <h2>Meu Treino</h2>
+          </div>
+
+          <div id="student-workout-details">
+            <!-- Detalhes do treino serão inseridos aqui -->
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="add-student-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Adicionar Novo Aluno</h2>
+        <form id="add-student-form" onsubmit="handleAddStudent(event)">
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" id="new-student-name" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="new-student-email" required />
+          </div>
+          <div class="form-group">
+            <label>Senha</label>
+            <input type="password" id="new-student-password" required />
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="hideModal('add-student-modal')"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">Adicionar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="add-workout-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Criar Novo Treino</h2>
+        <form id="add-workout-form" onsubmit="handleAddWorkout(event)">
+          <div class="form-group">
+            <label>Nome do Treino</label>
+            <input type="text" id="new-workout-name" required />
+          </div>
+          <div class="form-group">
+            <label>Descrição</label>
+            <textarea id="new-workout-description" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Alunos para Atribuir</label>
+            <select id="new-workout-students" multiple>
+              <!-- Opções de alunos serão carregadas aqui -->
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="hideModal('add-workout-modal')"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">Criar Treino</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="edit-workout-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Editar Treino</h2>
+        <form id="edit-workout-form" onsubmit="handleEditWorkout(event)">
+          <input type="hidden" id="edit-workout-id" />
+          <div class="form-group">
+            <label>Nome do Treino</label>
+            <input type="text" id="edit-workout-name" required />
+          </div>
+          <div class="form-group">
+            <label>Descrição</label>
+            <textarea id="edit-workout-description" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Alunos Atribuídos</label>
+            <select id="edit-workout-students" multiple>
+              <!-- Opções de alunos serão carregadas aqui -->
+            </select>
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="hideModal('edit-workout-modal')"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">Salvar Alterações</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="view-workout-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2 id="view-workout-title">Detalhes do Treino</h2>
+        <p id="view-workout-description"></p>
+        <h3>Exercícios</h3>
+        <ul id="view-workout-exercises">
+          <!-- Exercícios serão listados aqui -->
+        </ul>
+        <div class="modal-actions">
+          <button
+            type="button"
+            class="btn-primary"
+            onclick="hideModal('view-workout-modal')"
+          >
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="add-exercise-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Adicionar Exercício</h2>
+        <form id="add-exercise-form" onsubmit="handleAddExercise(event)">
+          <input type="hidden" id="exercise-workout-id" />
+          <div class="form-group">
+            <label>Nome do Exercício</label>
+            <input type="text" id="new-exercise-name" required />
+          </div>
+          <div class="form-group">
+            <label>Séries</label>
+            <input type="number" id="new-exercise-sets" required />
+          </div>
+          <div class="form-group">
+            <label>Repetições</label>
+            <input type="text" id="new-exercise-reps" required />
+          </div>
+          <div class="form-group">
+            <label>Vídeo (URL)</label>
+            <input type="url" id="new-exercise-video" />
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="hideModal('add-exercise-modal')"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">Adicionar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="edit-exercise-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Editar Exercício</h2>
+        <form id="edit-exercise-form" onsubmit="handleEditExercise(event)">
+          <input type="hidden" id="edit-exercise-workout-id" />
+          <input type="hidden" id="edit-exercise-index" />
+          <div class="form-group">
+            <label>Nome do Exercício</label>
+            <input type="text" id="edit-exercise-name" required />
+          </div>
+          <div class="form-group">
+            <label>Séries</label>
+            <input type="number" id="edit-exercise-sets" required />
+          </div>
+          <div class="form-group">
+            <label>Repetições</label>
+            <input type="text" id="edit-exercise-reps" required />
+          </div>
+          <div class="form-group">
+            <label>Vídeo (URL)</label>
+            <input type="url" id="edit-exercise-video" />
+          </div>
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="btn-secondary"
+              onclick="hideModal('edit-exercise-modal')"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">Salvar Alterações</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // Funções de manipulação de página e dados (simuladas)
+      function showPage(pageId) {
+        document.querySelectorAll(".page").forEach((page) => {
+          page.classList.add("hidden");
+        });
+        document.getElementById(pageId).classList.remove("hidden");
+      }
+
+      function showModal(modalId) {
+        document.getElementById(modalId).classList.remove("hidden");
+      }
+
+      function hideModal(modalId) {
+        document.getElementById(modalId).classList.add("hidden");
+      }
+
+      // Simulação de dados
+      let users = [
+        {
+          id: 1,
+          name: "Admin Demo",
+          email: "admin@demo.com",
+          role: "admin",
+          password: "123",
+        },
+        {
+          id: 2,
+          name: "Aluno Demo",
+          email: "aluno@demo.com",
+          role: "student",
+          password: "123",
+        },
+      ];
+      let workouts = [];
+      let nextWorkoutId = 1;
+
+      // Funções de Autenticação
+      function handleLogin(event) {
+        event.preventDefault();
+        const email = document.getElementById("login-email").value || "";
+        const password = document.getElementById("login-password").value || "";
+
+        // Aceitar qualquer email que contenha 'admin' (case-insensitive) como admin
+        if (email.toLowerCase().includes("admin")) {
+          const adminName = email.split("@")[0];
+          document.getElementById("admin-name").textContent = adminName;
+          updateAdminDashboard();
+          showPage("admin-dashboard");
+          return;
+        }
+
+        // Procurar usuário existente (comparação case-insensitive no email)
+        const lowerEmail = email.toLowerCase();
+        const user = users.find(
+          (u) =>
+            (u.email || "").toLowerCase() === lowerEmail &&
+            u.password === password
+        );
+
+        if (user) {
+          if (user.role === "admin") {
+            document.getElementById("admin-name").textContent = user.name;
+            updateAdminDashboard();
+            showPage("admin-dashboard");
+          } else {
+            document.getElementById("student-name").textContent = user.name;
+            updateStudentDashboard(user.id);
+            showPage("student-dashboard");
+          }
+        } else {
+          alert("Email ou senha incorretos.");
+        }
+      }
+
+      function handleRegister(event) {
+        event.preventDefault();
+        const name = document.getElementById("register-name").value;
+        const email = document.getElementById("register-email").value;
+        const role = document.getElementById("register-role").value;
+        const password = document.getElementById("register-password").value;
+        const confirmPassword = document.getElementById(
+          "register-confirm-password"
+        ).value;
+
+        if (password !== confirmPassword) {
+          alert("As senhas não coincidem.");
+          return;
+        }
+
+        if (users.some((u) => u.email === email)) {
+          alert("Este email já está cadastrado.");
+          return;
+        }
+
+        const newUser = {
+          id: users.length + 1,
+          name,
+          email,
+          role,
+          password,
+          assignedWorkoutId: null,
+          progress: 0,
+        };
+        users.push(newUser);
+        alert("Cadastro realizado com sucesso! Faça login.");
+        showPage("login-page");
+      }
+
+      function handleLogout() {
+        showPage("landing-page");
+      }
+
+      // Funções do Admin Dashboard
+      function updateAdminDashboard() {
+        const students = users.filter((u) => u.role === "student");
+        document.getElementById("stat-students").textContent = students.length;
+        document.getElementById("stat-workouts").textContent = workouts.length;
+
+        // Tabela de Alunos
+        const studentsTableBody = document.querySelector(
+          "#students-table tbody"
+        );
+        studentsTableBody.innerHTML = "";
+        students.forEach((student) => {
+          const row = studentsTableBody.insertRow();
+          row.insertCell().textContent = student.name;
+          row.insertCell().textContent = student.email;
+          const actionsCell = row.insertCell();
+          const assignBtn = document.createElement("button");
+          assignBtn.textContent = "Atribuir Treino";
+          assignBtn.onclick = () => showAssignWorkoutModal(student.id);
+          actionsCell.appendChild(assignBtn);
+        });
+
+        // Tabela de Treinos
+        const workoutsTableBody = document.querySelector(
+          "#workouts-table tbody"
+        );
+        workoutsTableBody.innerHTML = "";
+        workouts.forEach((workout) => {
+          const row = workoutsTableBody.insertRow();
+          row.insertCell().textContent = workout.name;
+          row.insertCell().textContent = workout.assignedStudents.length;
+          const actionsCell = row.insertCell();
+
+          const viewBtn = document.createElement("button");
+          viewBtn.textContent = "Ver";
+          viewBtn.onclick = () => viewWorkout(workout.id);
+          actionsCell.appendChild(viewBtn);
+
+          const editBtn = document.createElement("button");
+          editBtn.textContent = "Editar";
+          editBtn.onclick = () => showEditWorkoutModal(workout.id);
+          actionsCell.appendChild(editBtn);
+
+          const deleteBtn = document.createElement("button");
+          deleteBtn.textContent = "Excluir";
+          deleteBtn.onclick = () => deleteWorkout(workout.id);
+          actionsCell.appendChild(deleteBtn);
+        });
+
+        // Atualizar opções de alunos nos modais
+        const studentSelects = document.querySelectorAll(
+          "#new-workout-students, #edit-workout-students"
+        );
+        studentSelects.forEach((select) => {
+          select.innerHTML = "";
+          students.forEach((student) => {
+            const option = document.createElement("option");
+            option.value = student.id;
+            option.textContent = student.name;
+            select.appendChild(option);
+          });
+        });
+      }
+
+      function handleAddWorkout(event) {
+        event.preventDefault();
+        const name = document.getElementById("new-workout-name").value;
+        const description = document.getElementById(
+          "new-workout-description"
+        ).value;
+        const studentSelect = document.getElementById("new-workout-students");
+        const assignedStudents = Array.from(studentSelect.selectedOptions).map(
+          (option) => parseInt(option.value)
+        );
+
+        const newWorkout = {
+          id: nextWorkoutId++,
+          name,
+          description,
+          exercises: [],
+          assignedStudents,
+        };
+        workouts.push(newWorkout);
+
+        // Atribuir o treino aos alunos selecionados
+        assignedStudents.forEach((studentId) => {
+          const student = users.find((u) => u.id === studentId);
+          if (student) {
+            student.assignedWorkoutId = newWorkout.id;
+          }
+        });
+
+        document.getElementById("add-workout-form").reset();
+        hideModal("add-workout-modal");
+        updateAdminDashboard();
+      }
+
+      function viewWorkout(workoutId) {
+        const workout = workouts.find((w) => w.id === workoutId);
+        if (!workout) return;
+
+        document.getElementById("view-workout-title").textContent =
+          workout.name;
+        document.getElementById("view-workout-description").textContent =
+          workout.description;
+
+        const exercisesList = document.getElementById("view-workout-exercises");
+        exercisesList.innerHTML = "";
+        workout.exercises.forEach((exercise, index) => {
+          const li = document.createElement("li");
+          li.innerHTML = `
+            <strong>${exercise.name}</strong>: ${exercise.sets} séries de ${
+            exercise.reps
+          }
+            ${
+              exercise.video
+                ? `<a href="${exercise.video}" target="_blank">(Vídeo)</a>`
+                : ""
+            }
+            <button onclick="showEditExerciseModal(${workoutId}, ${index})">Editar</button>
+            <button onclick="deleteExercise(${workoutId}, ${index})">Excluir</button>
+          `;
+          exercisesList.appendChild(li);
+        });
+
+        const addExerciseBtn = document.createElement("button");
+        addExerciseBtn.textContent = "Adicionar Exercício";
+        addExerciseBtn.onclick = () => showAddExerciseModal(workoutId);
+        exercisesList.appendChild(addExerciseBtn);
+
+        showModal("view-workout-modal");
+      }
+
+      function showAddExerciseModal(workoutId) {
+        document.getElementById("exercise-workout-id").value = workoutId;
+        document.getElementById("add-exercise-form").reset();
+        showModal("add-exercise-modal");
+      }
+
+      function handleAddExercise(event) {
+        event.preventDefault();
+        const workoutId = parseInt(
+          document.getElementById("exercise-workout-id").value
+        );
+        const name = document.getElementById("new-exercise-name").value;
+        const sets = parseInt(
+          document.getElementById("new-exercise-sets").value
+        );
+        const reps = document.getElementById("new-exercise-reps").value;
+        const video = document.getElementById("new-exercise-video").value;
+
+        const workout = workouts.find((w) => w.id === workoutId);
+        if (workout) {
+          workout.exercises.push({ name, sets, reps, video });
+        }
+
+        hideModal("add-exercise-modal");
+        viewWorkout(workoutId); // Recarrega o modal de visualização
+      }
+
+      function showEditExerciseModal(workoutId, index) {
+        const workout = workouts.find((w) => w.id === workoutId);
+        if (!workout) return;
+        const exercise = workout.exercises[index];
+
+        document.getElementById("edit-exercise-workout-id").value = workoutId;
+        document.getElementById("edit-exercise-index").value = index;
+        document.getElementById("edit-exercise-name").value = exercise.name;
+        document.getElementById("edit-exercise-sets").value = exercise.sets;
+        document.getElementById("edit-exercise-reps").value = exercise.reps;
+        document.getElementById("edit-exercise-video").value = exercise.video;
+
+        showModal("edit-exercise-modal");
+      }
+
+      function handleEditExercise(event) {
+        event.preventDefault();
+        const workoutId = parseInt(
+          document.getElementById("edit-exercise-workout-id").value
+        );
+        const index = parseInt(
+          document.getElementById("edit-exercise-index").value
+        );
+        const name = document.getElementById("edit-exercise-name").value;
+        const sets = parseInt(
+          document.getElementById("edit-exercise-sets").value
+        );
+        const reps = document.getElementById("edit-exercise-reps").value;
+        const video = document.getElementById("edit-exercise-video").value;
+
+        const workout = workouts.find((w) => w.id === workoutId);
+        if (workout && workout.exercises[index]) {
+          workout.exercises[index] = { name, sets, reps, video };
+        }
+
+        hideModal("edit-exercise-modal");
+        viewWorkout(workoutId);
+      }
+
+      function deleteExercise(workoutId, index) {
+        if (confirm("Tem certeza que deseja excluir este exercício?")) {
+          const workout = workouts.find((w) => w.id === workoutId);
+          if (workout) {
+            workout.exercises.splice(index, 1);
+            viewWorkout(workoutId);
+          }
+        }
+      }
+
+      function showEditWorkoutModal(workoutId) {
+        const workout = workouts.find((w) => w.id === workoutId);
+        if (!workout) return;
+
+        document.getElementById("edit-workout-id").value = workout.id;
+        document.getElementById("edit-workout-name").value = workout.name;
+        document.getElementById("edit-workout-description").value =
+          workout.description;
+
+        const studentSelect = document.getElementById("edit-workout-students");
+        Array.from(studentSelect.options).forEach((option) => {
+          option.selected = workout.assignedStudents.includes(
+            parseInt(option.value)
+          );
+        });
+
+        showModal("edit-workout-modal");
+      }
+
+      function handleEditWorkout(event) {
+        event.preventDefault();
+        const workoutId = parseInt(
+          document.getElementById("edit-workout-id").value
+        );
+        const name = document.getElementById("edit-workout-name").value;
+        const description = document.getElementById(
+          "edit-workout-description"
+        ).value;
+        const studentSelect = document.getElementById("edit-workout-students");
+        const newAssignedStudents = Array.from(
+          studentSelect.selectedOptions
+        ).map((option) => parseInt(option.value));
+
+        const workout = workouts.find((w) => w.id === workoutId);
+        if (workout) {
+          // Desatribuir o treino dos alunos que foram removidos
+          workout.assignedStudents.forEach((studentId) => {
+            if (!newAssignedStudents.includes(studentId)) {
+              const student = users.find((u) => u.id === studentId);
+              if (student && student.assignedWorkoutId === workoutId) {
+                student.assignedWorkoutId = null;
+              }
+            }
+          });
+
+          // Atribuir o treino aos novos alunos
+          newAssignedStudents.forEach((studentId) => {
+            const student = users.find((u) => u.id === studentId);
+            if (student) {
+              student.assignedWorkoutId = workoutId;
+            }
+          });
+
+          workout.name = name;
+          workout.description = description;
+          workout.assignedStudents = newAssignedStudents;
+        }
+
+        hideModal("edit-workout-modal");
+        updateAdminDashboard();
+      }
+
+      function deleteWorkout(workoutId) {
+        if (confirm("Tem certeza que deseja excluir este treino?")) {
+          workouts = workouts.filter((w) => w.id !== workoutId);
+          users.forEach((u) => {
+            if (u.assignedWorkoutId === workoutId) {
+              u.assignedWorkoutId = null;
+            }
+          });
+          updateAdminDashboard();
+        }
+      }
+
+      // Funções do Student Dashboard
+      function updateStudentDashboard(studentId) {
+        const student = users.find((u) => u.id === studentId);
+        if (!student) return;
+
+        const workoutDetailsDiv = document.getElementById(
+          "student-workout-details"
+        );
+        workoutDetailsDiv.innerHTML = "";
+
+        if (student.assignedWorkoutId) {
+          const workout = workouts.find(
+            (w) => w.id === student.assignedWorkoutId
+          );
+          if (workout) {
+            document.getElementById("current-workout-name").textContent =
+              workout.name;
+            document.getElementById(
+              "student-progress"
+            ).textContent = `${student.progress}%`;
+
+            // Estilo de card maior seguindo padrões da página principal
+            const workoutCard = document.createElement("div");
+            workoutCard.style.cssText = `
+              background: #fff;
+              border: 1px solid #e0e0e0;
+              border-radius: 12px;
+              padding: 2rem;
+              max-width: 900px;
+              margin: 0 auto;
+              box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            `;
+
+            const workoutTitle = document.createElement("h2");
+            workoutTitle.textContent = workout.name;
+            workoutTitle.style.cssText = `
+              font-size: 1.8rem;
+              margin-bottom: 0.5rem;
+              color: #333;
+            `;
+            workoutCard.appendChild(workoutTitle);
+
+            const workoutDescription = document.createElement("p");
+            workoutDescription.textContent = workout.description;
+            workoutDescription.style.cssText = `
+              color: #666;
+              margin-bottom: 2rem;
+              font-size: 1rem;
+            `;
+            workoutCard.appendChild(workoutDescription);
+
+            const exercisesTitle = document.createElement("h3");
+            exercisesTitle.textContent = "Exercícios";
+            exercisesTitle.style.cssText = `
+              font-size: 1.4rem;
+              margin-bottom: 1.5rem;
+              color: #333;
+              margin-top: 1rem;
+            `;
+            workoutCard.appendChild(exercisesTitle);
+
+            const exercisesContainer = document.createElement("div");
+            exercisesContainer.style.cssText = `
+              display: flex;
+              flex-direction: column;
+              gap: 1.5rem;
+            `;
+
+            workout.exercises.forEach((exercise) => {
+              const exerciseCard = document.createElement("div");
+              exerciseCard.style.cssText = `
+                display: flex;
+                align-items: center;
+                gap: 1.5rem;
+                padding: 1.5rem;
+                background: #f9f9f9;
+                border-radius: 8px;
+                border-left: 4px solid #ffd700;
+              `;
+
+              const exerciseInfo = document.createElement("div");
+              exerciseInfo.style.cssText = `
+                flex: 1;
+              `;
+
+              const exerciseName = document.createElement("h4");
+              exerciseName.textContent = exercise.name;
+              exerciseName.style.cssText = `
+                margin: 0 0 0.5rem 0;
+                font-size: 1.1rem;
+                color: #333;
+              `;
+              exerciseInfo.appendChild(exerciseName);
+
+              const exerciseDetails = document.createElement("p");
+              exerciseDetails.textContent = `${exercise.sets} séries de ${exercise.reps}`;
+              exerciseDetails.style.cssText = `
+                margin: 0;
+                color: #666;
+                font-size: 0.95rem;
+              `;
+              exerciseInfo.appendChild(exerciseDetails);
+
+              exerciseCard.appendChild(exerciseInfo);
+
+              if (exercise.video) {
+                const videoLink = document.createElement("a");
+                videoLink.href = exercise.video;
+                videoLink.target = "_blank";
+                videoLink.style.cssText = `
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: center;
+                  width: 120px;
+                  height: 120px;
+                  background: #000 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="%23ffd700" stroke-width="2"/><polygon points="50,40 50,80 80,60" fill="%23ffd700"/></svg>') center/cover;
+                  border-radius: 8px;
+                  cursor: pointer;
+                  text-decoration: none;
+                  flex-shrink: 0;
+                  transition: transform 0.2s ease;
+                `;
+                videoLink.onmouseover = () =>
+                  (videoLink.style.transform = "scale(1.05)");
+                videoLink.onmouseout = () =>
+                  (videoLink.style.transform = "scale(1)");
+                videoLink.title = "Assistir vídeo";
+                exerciseCard.appendChild(videoLink);
+              }
+
+              exercisesContainer.appendChild(exerciseCard);
+            });
+
+            workoutCard.appendChild(exercisesContainer);
+
+            const closeButton = document.createElement("button");
+            closeButton.textContent = "Fechar";
+            closeButton.className = "btn-primary";
+            closeButton.style.cssText = `
+              display: block;
+              margin-top: 2rem;
+              margin-left: auto;
+              padding: 0.75rem 2rem;
+              font-size: 1rem;
+            `;
+            closeButton.onclick = () => {
+              workoutDetailsDiv.innerHTML = "";
+            };
+            workoutCard.appendChild(closeButton);
+
+            workoutDetailsDiv.appendChild(workoutCard);
+          }
+        } else {
+          document.getElementById("current-workout-name").textContent =
+            "Nenhum treino atribuído";
+          document.getElementById("student-progress").textContent = "0%";
+          workoutDetailsDiv.textContent =
+            "Seu personal trainer ainda não atribuiu um treino para você.";
+        }
+      }
+
+      // Inicialização
+      document.addEventListener("DOMContentLoaded", () => {
+        // Simulação de dados iniciais
+        workouts.push({
+          id: nextWorkoutId++,
+          name: "Treino de Força - Nível 1",
+          description: "Foco em exercícios compostos para ganho de força.",
+          exercises: [
+            {
+              name: "Supino Reto",
+              sets: 3,
+              reps: "8-10",
+              video: "https://www.youtube.com/watch?v=video1",
+            },
+            {
+              name: "Agachamento Livre",
+              sets: 4,
+              reps: "6-8",
+              video: "https://www.youtube.com/watch?v=video2",
+            },
+            {
+              name: "Remada Curvada",
+              sets: 3,
+              reps: "10-12",
+              video: "https://www.youtube.com/watch?v=video3",
+            },
+          ],
+          assignedStudents: [2],
+        });
+        users.find((u) => u.id === 2).assignedWorkoutId = 1;
+
+        // Mostrar a página inicial
+        showPage("landing-page");
+      });
+    </script>
+  </body>
+</html>
