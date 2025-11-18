@@ -203,10 +203,13 @@
     <!-- Login Page -->
     <div id="login-page" class="page hidden">
       <div class="auth-container">
-        <div class="auth-card">
-          <div class="auth-logo">
-            <div class="logo-icon">💪</div>
-            <span>GYM<span class="highlight">CONNECT</span></span>
+        <div class="auth-card" style="max-width: 640px; padding: 2.5rem">
+          <div class="auth-logo" style="flex-direction: column; gap: 0.5rem">
+            <img
+              src="./imagens/LOGO ACADEMIA.png"
+              alt="GymConnect"
+              style="width: 160px; height: auto; display: block; margin: 0 auto"
+            />
           </div>
           <h1>Bem-vindo</h1>
           <p>Faça login para acessar sua conta</p>
@@ -233,12 +236,7 @@
             <button type="submit" class="btn-primary full-width">Entrar</button>
           </form>
 
-          <div class="demo-info">
-            <p>
-              <strong>Demo:</strong> Use qualquer email com "admin" para acessar
-              como admin, ou outro email para acessar como aluno.
-            </p>
-          </div>
+          <!-- demo-info removed as requested -->
 
           <div class="auth-footer">
             <p>
@@ -260,10 +258,13 @@
     <!-- Register Page -->
     <div id="register-page" class="page hidden">
       <div class="auth-container">
-        <div class="auth-card">
-          <div class="auth-logo">
-            <div class="logo-icon">💪</div>
-            <span>GYM<span class="highlight">CONNECT</span></span>
+        <div class="auth-card" style="max-width: 640px; padding: 2.5rem">
+          <div class="auth-logo" style="flex-direction: column; gap: 0.5rem">
+            <img
+              src="./imagens/LOGO ACADEMIA.png"
+              alt="GymConnect"
+              style="width: 160px; height: auto; display: block; margin: 0 auto"
+            />
           </div>
           <h1>Cadastro</h1>
           <p>Crie sua conta para começar</p>
@@ -419,16 +420,22 @@
     <!-- Student Dashboard -->
     <div id="student-dashboard" class="page hidden">
       <div class="dashboard-container">
-        <header class="dashboard-header">
-          <div class="navbar">
-            <div class="logo">
-              <div class="logo-icon">💪</div>
-              <span>GYM<span class="highlight">CONNECT</span></span>
+        <header
+          class="header"
+          style="position: relative; background-color: #000000"
+        >
+          <nav class="navbar">
+            <img
+              class="logo"
+              src="./imagens/LOGO ACADEMIA BRANCO.png"
+              alt="Logo GymConnect"
+            />
+            <div class="nav-buttons" style="margin-left: auto">
+              <button class="btn-register" onclick="handleLogout()">
+                Sair
+              </button>
             </div>
-            <div class="nav-buttons">
-              <button class="btn-logout" onclick="handleLogout()">Sair</button>
-            </div>
-          </div>
+          </nav>
         </header>
         <main class="dashboard-content">
           <h1>Meu Painel</h1>
@@ -684,28 +691,44 @@
       let workouts = [];
       let nextWorkoutId = 1;
 
+      // Simulated REST-like API (in-memory)
+      const api = {
+        getUsers: () => Promise.resolve(users.slice()),
+        getWorkouts: () => Promise.resolve(workouts.slice()),
+        login: (email, password) =>
+          new Promise((resolve) => {
+            setTimeout(() => {
+              const lower = (email || "").toLowerCase();
+              if (lower.includes("admin")) {
+                resolve({ email, role: "admin", name: email.split("@")[0] });
+                return;
+              }
+              const u = users.find(
+                (x) =>
+                  (x.email || "").toLowerCase() === lower &&
+                  x.password === password
+              );
+              resolve(u || null);
+            }, 200);
+          }),
+        register: (user) =>
+          new Promise((resolve) => {
+            setTimeout(() => {
+              user.id = users.length + 1;
+              users.push(user);
+              resolve(user);
+            }, 200);
+          }),
+      };
+
       // Funções de Autenticação
-      function handleLogin(event) {
+      async function handleLogin(event) {
         event.preventDefault();
         const email = document.getElementById("login-email").value || "";
         const password = document.getElementById("login-password").value || "";
 
-        // Aceitar qualquer email que contenha 'admin' (case-insensitive) como admin
-        if (email.toLowerCase().includes("admin")) {
-          const adminName = email.split("@")[0];
-          document.getElementById("admin-name").textContent = adminName;
-          updateAdminDashboard();
-          showPage("admin-dashboard");
-          return;
-        }
-
-        // Procurar usuário existente (comparação case-insensitive no email)
-        const lowerEmail = email.toLowerCase();
-        const user = users.find(
-          (u) =>
-            (u.email || "").toLowerCase() === lowerEmail &&
-            u.password === password
-        );
+        // Use API to authenticate
+        const user = await api.login(email, password);
 
         if (user) {
           if (user.role === "admin") {
@@ -722,7 +745,7 @@
         }
       }
 
-      function handleRegister(event) {
+      async function handleRegister(event) {
         event.preventDefault();
         const name = document.getElementById("register-name").value;
         const email = document.getElementById("register-email").value;
@@ -737,13 +760,16 @@
           return;
         }
 
-        if (users.some((u) => u.email === email)) {
+        const existing = (await api.getUsers()).some(
+          (u) => (u.email || "").toLowerCase() === (email || "").toLowerCase()
+        );
+
+        if (existing) {
           alert("Este email já está cadastrado.");
           return;
         }
 
         const newUser = {
-          id: users.length + 1,
           name,
           email,
           role,
@@ -751,13 +777,100 @@
           assignedWorkoutId: null,
           progress: 0,
         };
-        users.push(newUser);
+
+        await api.register(newUser);
         alert("Cadastro realizado com sucesso! Faça login.");
         showPage("login-page");
       }
 
       function handleLogout() {
         showPage("landing-page");
+      }
+
+      // Função para exibir modal de vídeo
+      function showVideoModal(exerciseName, videoUrl) {
+        // Converter URL do YouTube para embed
+        let embedUrl = videoUrl;
+        if (videoUrl.includes("youtube.com/watch?v=")) {
+          const videoId = videoUrl.split("v=")[1].split("&")[0];
+          embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+        } else if (videoUrl.includes("youtu.be/")) {
+          const videoId = videoUrl.split("youtu.be/")[1].split("?")[0];
+          embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+        }
+
+        // Criar overlay
+        const overlay = document.createElement("div");
+        overlay.style.cssText = `
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.8);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 9999;
+        `;
+
+        // Criar container do vídeo
+        const videoContainer = document.createElement("div");
+        videoContainer.style.cssText = `
+          background: #000;
+          border-radius: 12px;
+          max-width: 900px;
+          width: 90%;
+          aspect-ratio: 16/9;
+          position: relative;
+          overflow: hidden;
+        `;
+
+        // Criar iframe
+        const iframe = document.createElement("iframe");
+        iframe.src = embedUrl;
+        iframe.style.cssText = `
+          width: 100%;
+          height: 100%;
+          border: none;
+        `;
+        iframe.allow =
+          "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        videoContainer.appendChild(iframe);
+
+        // Botão de fechar
+        const closeBtn = document.createElement("button");
+        closeBtn.textContent = "✕";
+        closeBtn.style.cssText = `
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          background: rgba(255, 215, 0, 0.9);
+          border: none;
+          color: #000;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          font-size: 24px;
+          cursor: pointer;
+          z-index: 10000;
+          transition: background 0.2s ease;
+        `;
+        closeBtn.onmouseover = () => (closeBtn.style.background = "#ffd700");
+        closeBtn.onmouseout = () =>
+          (closeBtn.style.background = "rgba(255, 215, 0, 0.9)");
+        closeBtn.onclick = () => overlay.remove();
+        videoContainer.appendChild(closeBtn);
+
+        overlay.appendChild(videoContainer);
+
+        // Fechar ao clicar fora
+        overlay.onclick = (e) => {
+          if (e.target === overlay) overlay.remove();
+        };
+
+        document.body.appendChild(overlay);
       }
 
       // Funções do Admin Dashboard
@@ -870,18 +983,38 @@
         exercisesList.innerHTML = "";
         workout.exercises.forEach((exercise, index) => {
           const li = document.createElement("li");
-          li.innerHTML = `
-            <strong>${exercise.name}</strong>: ${exercise.sets} séries de ${
-            exercise.reps
+
+          const strong = document.createElement("strong");
+          strong.textContent = exercise.name;
+          li.appendChild(strong);
+
+          li.appendChild(
+            document.createTextNode(
+              `: ${exercise.sets} séries de ${exercise.reps} `
+            )
+          );
+
+          if (exercise.video) {
+            const vidBtn = document.createElement("button");
+            vidBtn.type = "button";
+            vidBtn.textContent = "(Vídeo)";
+            vidBtn.onclick = (e) => {
+              e.preventDefault();
+              showVideoModal(exercise.name, exercise.video);
+            };
+            li.appendChild(vidBtn);
           }
-            ${
-              exercise.video
-                ? `<a href="${exercise.video}" target="_blank">(Vídeo)</a>`
-                : ""
-            }
-            <button onclick="showEditExerciseModal(${workoutId}, ${index})">Editar</button>
-            <button onclick="deleteExercise(${workoutId}, ${index})">Excluir</button>
-          `;
+
+          const editBtn = document.createElement("button");
+          editBtn.textContent = "Editar";
+          editBtn.onclick = () => showEditExerciseModal(workoutId, index);
+          li.appendChild(editBtn);
+
+          const delBtn = document.createElement("button");
+          delBtn.textContent = "Excluir";
+          delBtn.onclick = () => deleteExercise(workoutId, index);
+          li.appendChild(delBtn);
+
           exercisesList.appendChild(li);
         });
 
@@ -1149,28 +1282,73 @@
               exerciseCard.appendChild(exerciseInfo);
 
               if (exercise.video) {
-                const videoLink = document.createElement("a");
-                videoLink.href = exercise.video;
-                videoLink.target = "_blank";
-                videoLink.style.cssText = `
+                const videoButton = document.createElement("button");
+                videoButton.type = "button";
+                videoButton.style.cssText = `
                   display: inline-flex;
                   align-items: center;
                   justify-content: center;
-                  width: 120px;
-                  height: 120px;
-                  background: #000 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="%23ffd700" stroke-width="2"/><polygon points="50,40 50,80 80,60" fill="%23ffd700"/></svg>') center/cover;
+                  width: 200px;
+                  height: 200px;
                   border-radius: 8px;
                   cursor: pointer;
                   text-decoration: none;
                   flex-shrink: 0;
                   transition: transform 0.2s ease;
+                  border: none;
+                  padding: 0;
+                  overflow: hidden;
                 `;
-                videoLink.onmouseover = () =>
-                  (videoLink.style.transform = "scale(1.05)");
-                videoLink.onmouseout = () =>
-                  (videoLink.style.transform = "scale(1)");
-                videoLink.title = "Assistir vídeo";
-                exerciseCard.appendChild(videoLink);
+
+                // Thumbnail image
+                const thumb = document.createElement("img");
+                thumb.src = (function (url) {
+                  try {
+                    if (url.includes("youtube.com/watch?v=")) {
+                      const id = url.split("v=")[1].split("&")[0];
+                      return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+                    } else if (url.includes("youtu.be/")) {
+                      const id = url.split("youtu.be/")[1].split("?")[0];
+                      return `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+                    }
+                  } catch (e) {}
+                  return "";
+                })(exercise.video);
+                thumb.alt = exercise.name + " - thumbnail";
+                thumb.style.cssText = `
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  display: block;
+                `;
+                videoButton.appendChild(thumb);
+
+                // Play overlay
+                const playOverlay = document.createElement("div");
+                playOverlay.innerHTML = "\u25BA"; // play symbol
+                playOverlay.style.cssText = `
+                  position: absolute;
+                  width: 100%;
+                  height: 100%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  color: #ffd700;
+                  font-size: 56px;
+                  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+                `;
+                videoButton.appendChild(playOverlay);
+
+                videoButton.onmouseover = () =>
+                  (videoButton.style.transform = "scale(1.03)");
+                videoButton.onmouseout = () =>
+                  (videoButton.style.transform = "scale(1)");
+                videoButton.title = "Assistir vídeo";
+                videoButton.onclick = (e) => {
+                  e.preventDefault();
+                  showVideoModal(exercise.name, exercise.video);
+                };
+                exerciseCard.appendChild(videoButton);
               }
 
               exercisesContainer.appendChild(exerciseCard);
@@ -1216,13 +1394,13 @@
               name: "Supino Reto",
               sets: 3,
               reps: "8-10",
-              video: "https://www.youtube.com/watch?v=video1",
+              video: "https://www.youtube.com/watch?v=jIeyWjfXaIQ",
             },
             {
               name: "Agachamento Livre",
               sets: 4,
               reps: "6-8",
-              video: "https://www.youtube.com/watch?v=video2",
+              video: "https://youtu.be/8AJ7hBlkcyI",
             },
             {
               name: "Remada Curvada",
